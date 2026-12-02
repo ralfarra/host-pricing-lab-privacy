@@ -1,6 +1,6 @@
 # Pricing Lab — Privacy Policy
 
-Effective date: October 23, 2026 · Applies to extension version 1.21.0 and later
+Effective date: December 2, 2026 · Applies to extension version 1.21.0 and later
 
 Pricing Lab is a Chrome extension that helps Turo hosts read the prices on their
 own host calendar, calculate an explainable pricing recommendation, and apply a
@@ -59,6 +59,8 @@ computer:
 - your Pro license status;
 - a random install identifier, which is not derived from anything personal and
   is not linked to your identity;
+- a separate random id for install attribution, and how you found Pricing Lab
+  (see "How you found Pricing Lab" below);
 - any feedback message that could not be sent at the time you wrote it.
 
 You can clear snapshot history with the Clear button, or remove all extension
@@ -157,6 +159,17 @@ from the report's own fields, under "What an error report contains", next to the
 "Send anonymous error reports" switch that turns them off. At most six are sent
 per day.
 
+### How you found Pricing Lab (install attribution)
+
+To learn which posts, searches and partners bring hosts who install and stay, the extension sends a few small records to our service on Vercel, which stores them in a Postgres database hosted by Neon. Each carries a random id made only for this (not the install id used for check-in emails), the extension version, and one of the following:
+
+- **Install:** that the extension was installed.
+- **How you reached the site:** only if you visited turopricinglab.com in this browser in the 30 days before installing. Right after install the extension opens turopricinglab.com/welcome/, which hands it the visit record the site kept in your browser (`hpl-visit`, see "The website"): the campaign tags in the link you followed (such as `utm_source=reddit`), the name of the referring site (such as google.com, never the full address), the first page you opened, and the date. The extension keeps the first record it gets, then opens its own setup page.
+- **Your answer:** if you answer the optional "How did you find Pricing Lab?" question on the setup page, your choice and anything you typed under "Something else" (at most 60 characters).
+- **Payment:** if you subscribe to Pro, the plan name and a one-way SHA-256 hash of the email ExtensionPay has for you. The address itself is not sent.
+
+Separately, Stripe notifies our service when a subscription starts, changes or ends. The service stores the subscription's id, customer id, status, price, billing interval, the promotion code or coupon used, its dates, and the same kind of hash of the customer's email, not the address or name. Matching the two hashes is what links a subscription to how its subscriber found Pricing Lab. A new subscription is announced in the founder's private chat channel with that channel and code, never the subscriber's name or email. Nothing from your Turo calendar, prices or settings is part of any of this. These records are kept while Pricing Lab operates and are deleted on request: email turopricinglab@gmail.com with "Privacy request" in the subject.
+
 ## What is never transmitted
 
 - Your Turo password. The extension never requests or stores it.
@@ -183,9 +196,16 @@ per-install spend counter is kept, so the monthly usage cap can be enforced.
 
 ## The website
 
-turopricinglab.com uses no analytics, no advertising, no tracking pixels and no
-cookies. The only thing it stores in your browser is your light/dark theme
-choice (`hpl-theme` in local storage). It is hosted on Vercel, which keeps
+turopricinglab.com uses no ad networks, no tracking pixels and no cookies. It
+counts visits with Vercel Web Analytics (the page viewed, the referring site, any
+campaign tags in the link, approximate location, browser, operating system and
+device type; no cookie, and a visit can't be tied to a person). It stores two
+things in your browser's local storage: your light/dark theme choice
+(`hpl-theme`) and, for 30 days from your first visit, how you found the site
+(`hpl-visit`: the campaign tags in the link you followed, the referring site's
+name, the first page you opened, and the date). The site never sends `hpl-visit`
+anywhere; only the Pricing Lab extension can read it, once, if you install it
+(see "How you found Pricing Lab"). It is hosted on Vercel, which keeps
 standard server logs such as IP address and browser type for security and
 operations. The contact form sends the name, email, topic, subject and message
 you enter to Web3Forms, which emails it to us; we use it only to reply.
@@ -197,7 +217,7 @@ for cross-context behavioral advertising. We do not use it for advertising,
 profiling, or credit-related decisions. It is shared only with service
 providers acting for us, and only for the purposes described: Vercel to host
 our proxy server and website, Upstash to store data and schedule emails,
-Anthropic for the AI assistant, ExtensionPay and Stripe for billing, Resend or
+Neon to store Pricing Lab accounts and install attribution records, Anthropic for the AI assistant, ExtensionPay and Stripe for billing (and subscription updates for attribution), Resend or
 Google (Gmail) to deliver check-in emails, Web3Forms for the website contact
 form, and a private Discord or Slack channel for feedback and error-report
 notifications. Turo is
