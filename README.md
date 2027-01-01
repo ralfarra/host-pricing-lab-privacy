@@ -1,8 +1,8 @@
 # Host Pricing Lab Privacy
 
-Public privacy policy for the Host Pricing Lab BETA Chrome extension.
+The privacy policy for the Pricing Lab Chrome extension (formerly Host Pricing Lab BETA) is at https://turopricinglab.com/privacy/.
 
-- [Privacy policy](PRIVACY.md)
+- [Earlier versions](https://github.com/ralfarra/host-pricing-lab-privacy/commits/main/PRIVACY.md)
 
 Host Pricing Lab is an independent project and is not affiliated with, endorsed by, or sponsored by Turo.
 
